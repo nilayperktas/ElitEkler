@@ -1,6 +1,6 @@
 # Art Elit Ekler
 
-A web application for ordering éclairs for pickup from Yayalar or Kurtköy. Customers see stock for their selected branch, place orders, review dated order history and ask product questions. The admin panel supports adding products, updating stock and answering questions.
+A web application for ordering eclairs for pickup from Yayalar or Kurtköy. Customers see stock for their selected branch, place orders, review dated order history and ask product questions. The admin panel supports adding products, updating stock and answering questions.
 
 ## Run locally on Windows
 
