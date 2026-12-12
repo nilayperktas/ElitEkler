@@ -1,0 +1,346 @@
+:root {
+  --store-ink: #362317;
+  --store-muted: #694e3d;
+  --store-border: #ead7c4;
+  --store-paper: #fffdf8;
+  --store-gold-soft: #fff0c2;
+  --store-red: #d3130b;
+  --store-red-hover: #ab1108;
+  --store-sans: Arial, sans-serif;
+}
+
+.store-width {
+  width: min(1200px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.store-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--store-paper);
+  border-bottom: 3px solid #ffbf00;
+}
+
+.store-header-inner,
+.store-brand,
+.store-nav,
+.store-footer .store-width {
+  display: flex;
+  align-items: center;
+}
+
+.store-header-inner {
+  min-height: 76px;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.store-brand,
+.store-nav a,
+.store-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.store-brand {
+  gap: 11px;
+  font: 600 clamp(1.05rem, 2.2vw, 1.4rem)/1 var(--store-sans);
+  white-space: nowrap;
+}
+
+.brand-logo {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* Frame the round logo within the supplied phone screenshot. */
+.brand-logo img {
+  position: absolute;
+  width: 152%;
+  left: -26.7%;
+  top: -96.5%;
+}
+
+.store-nav {
+  gap: clamp(12px, 3vw, 32px);
+}
+
+.store-nav a,
+.store-footer a {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.store-nav a:hover,
+.store-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.store-nav .cart-trigger {
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-color: var(--store-red);
+  background: var(--store-red);
+  color: white;
+  white-space: nowrap;
+}
+
+.store-nav .cart-trigger:hover {
+  border-color: var(--store-red-hover);
+  background: var(--store-red-hover);
+}
+
+.bag-icon {
+  position: relative;
+  width: 13px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+.bag-icon::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 5px;
+  top: -5px;
+  left: 2px;
+  border: 1.5px solid currentColor;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+}
+
+.cart-count {
+  min-width: 23px;
+  padding: 0 5px;
+  border-radius: 30px;
+  background: white;
+  color: var(--store-red);
+  line-height: 23px;
+  text-align: center;
+}
+
+#top,
+#menu {
+  scroll-margin-top: 90px;
+}
+
+.menu-section {
+  padding-block: clamp(34px, 5vw, 70px) 54px;
+}
+
+.menu-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.menu-heading h1, .menu-heading h2 {
+  margin: 0;
+  font: 600 clamp(2rem, 4vw, 3.5rem)/1.1 var(--store-sans);
+  letter-spacing: -.04em;
+}
+
+.menu-heading p {
+  margin: 10px 0 0;
+  color: var(--store-muted);
+}
+
+.pickup-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-block: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--store-border);
+  border-radius: 12px;
+}
+
+.pickup-control > span {
+  font-weight: 650;
+}
+
+.branch-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.branch-options .MuiButton-root {
+  min-height: 42px;
+  padding-inline: 13px;
+  color: var(--store-red);
+  border: 1px solid var(--store-red);
+  background: var(--store-paper);
+}
+
+.branch-options .MuiButton-root[aria-pressed='true'] {
+  background: var(--store-red);
+  color: white;
+}
+
+.branch-options .MuiButton-root[aria-pressed='true']:hover {
+  border-color: var(--store-red-hover);
+  background: var(--store-red-hover);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-grid .product-card {
+  display: flex;
+  flex-direction: column;
+  border-color: var(--store-border);
+  border-radius: 14px;
+}
+
+.product-photo {
+  position: relative;
+  background: #000;
+}
+
+.product-photo img {
+  width: 100%;
+  aspect-ratio: 1.36;
+  object-fit: cover;
+}
+
+.product-stock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 30px;
+  background: var(--store-gold-soft);
+  color: var(--store-ink);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.product-stock.sold-out {
+  background: var(--store-red);
+  color: white;
+}
+
+.product-card .product-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.product-details h3 {
+  margin: 0;
+  font: 600 1rem/1.4 var(--store-sans);
+}
+
+.product-details p {
+  margin: 6px 0 14px;
+  color: var(--store-muted);
+  font-size: .9rem;
+}
+
+.product-details .product-action {
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 42px;
+  margin-top: auto;
+  border-color: var(--store-border);
+}
+
+.product-details .product-action:not(:disabled) {
+  border-color: var(--store-red);
+  background: var(--store-red);
+  color: white;
+}
+
+.product-details .product-action:not(:disabled):hover {
+  border-color: var(--store-red-hover);
+  background: var(--store-red-hover);
+}
+
+.product-action span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.empty-menu {
+  padding: 38px 20px;
+  border: 1px solid var(--store-border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-menu p {
+  margin: 0 0 8px;
+}
+
+.stock-note {
+  margin: 20px 0 0;
+  color: var(--store-muted);
+  font-size: .875rem;
+}
+
+.store-footer {
+  border-top: 1px solid var(--store-border);
+  background: var(--store-paper);
+}
+
+.store-footer .store-width {
+  min-height: 68px;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 1050px) {
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .store-width { width: calc(100% - 40px); }
+  .store-header-inner { min-height: 64px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+@media (max-width: 470px) {
+  .store-width { width: calc(100% - 28px); }
+  .menu-heading { align-items: start; flex-direction: column; gap: 14px; }
+  .pickup-control { padding: 10px; }
+  .product-card .product-details { padding: 11px; }
+  .product-photo img { aspect-ratio: 1.12; }
+  .product-stock { top: 7px; left: 7px; }
+}
+
+@media (max-width: 360px) {
+  .store-nav .bag-icon { display: none; }
+  .store-brand { font-size: 1rem; gap: 7px; }
+  .brand-logo { width: 35px; height: 35px; }
+}
+:root .workspace-page {
+  min-height: 60vh;
+}
+
+@media (max-width: 680px) {
+  :root .store-header-inner {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    padding-block: 0.5rem;
+  }
+
+  :root .store-nav {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
