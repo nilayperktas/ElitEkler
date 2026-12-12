@@ -4,14 +4,12 @@ A web application for ordering éclairs for pickup from Yayalar or Kurtköy. Cus
 
 ## Run locally on Windows
 
-You need Node.js 24 LTS with npm, Java 21+ and PostgreSQL 18 command-line tools. Open the folder containing `SourceCode` and run these commands in PowerShell.
+1. Download and extract the full `Elit-Ekler-Project.zip` archive.
+2. Install Node.js 24 LTS with npm, Java 21+ and PostgreSQL 18 command-line tools. Set `JAVA_HOME` if the JDK is installed outside the VS Code JDK folder.
+3. Open the extracted folder containing `README.md` and double-click `Sunumu-Ac.cmd`. It installs missing frontend packages and opens the site. The first run may need internet access for npm and Maven dependencies.
 
-```powershell
-npm.cmd --prefix .\SourceCode\frontend install
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File ".\SourceCode\database\start-presentation.ps1"
-```
+If the browser tab does not open automatically, open [127.0.0.1:5176](http://127.0.0.1:5176/). The local demo accounts are listed in [Backend setup](SourceCode/backend/README.md#demo-login).
 
-The app opens at [127.0.0.1:5176](http://127.0.0.1:5176/). Find the local demo account details in [Backend setup](SourceCode/backend/README.md#demo-login).
 
 ## Project files
 

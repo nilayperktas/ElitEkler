@@ -16,12 +16,25 @@ function Test-Url([string]$Url) {
 }
 
 try {
-    if (-not (Test-Url "$site/api/branches")) {
-        $frontend = Join-Path $project 'SourceCode\frontend'
-        $vite = Join-Path $frontend 'node_modules\vite\bin\vite.js'
-        if (-not (Test-Path -LiteralPath $vite)) {
-            throw 'Frontend dependencies are missing. Run npm.cmd install in SourceCode\frontend.'
+    $frontend = Join-Path $project 'SourceCode\frontend'
+    $vite = Join-Path $frontend 'node_modules\vite\bin\vite.js'
+    $firebaseCli = Join-Path $frontend 'node_modules\firebase-tools\lib\bin\firebase.js'
+
+    if (-not (Test-Path -LiteralPath $vite) -or -not (Test-Path -LiteralPath $firebaseCli)) {
+        $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
+        if (-not $npm) { throw 'Install Node.js with npm before running the demo.' }
+
+        Write-Host 'Installing frontend packages. This may take a few minutes...'
+        Push-Location -LiteralPath $frontend
+        try {
+            & $npm.Source ci --include=dev --prefer-offline --no-audit --no-fund
+            if ($LASTEXITCODE -ne 0) { throw 'Frontend package installation failed. See the npm output above.' }
+        } finally {
+            Pop-Location
         }
+    }
+
+    if (-not (Test-Url "$site/api/branches")) {
 
         New-Item -ItemType Directory -Force -Path $logDirectory | Out-Null
         $backendProcess = $null
@@ -49,7 +62,7 @@ try {
         }
 
         $ready = $false
-        for ($attempt = 0; $attempt -lt 45; $attempt++) {
+        for ($attempt = 0; $attempt -lt 150; $attempt++) {
             if (Test-Url "$site/api/branches") {
                 $ready = $true
                 break
